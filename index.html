@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spotify</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Circular+Std:wght@300;400;500;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== APP SHELL ===== -->
+  <div class="app">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar__logo">
+        <svg viewBox="0 0 167 50" class="logo-svg" aria-label="Spotify">
+          <path fill="#fff" d="M83.996 0.277C37.747 0.277 0.253 37.77 0.253 84.019c0 46.251 37.494 83.741 83.743 83.741 46.254 0 83.744-37.49 83.744-83.741 0-46.246-37.49-83.738-83.744-83.742zm38.404 120.78a5.217 5.217 0 0 1-7.18 1.73c-19.662-12.01-44.414-14.73-73.564-8.07a5.222 5.222 0 0 1-6.249-3.93 5.213 5.213 0 0 1 3.926-6.25c31.9-7.291 59.263-4.15 81.337 9.34 2.46 1.51 3.24 4.72 1.73 7.18zm10.25-22.805c-1.89 3.075-5.91 4.045-8.98 2.155-22.51-13.839-56.823-17.846-83.448-9.764-3.453 1.043-7.1-.903-8.148-4.35a6.538 6.538 0 0 1 4.354-8.143c30.413-9.228 68.222-4.758 94.072 11.127 3.07 1.89 4.04 5.91 2.15 8.976v-.001zm.88-23.744c-26.99-16.031-71.52-17.505-97.289-9.684-4.138 1.255-8.514-1.081-9.768-5.219a7.835 7.835 0 0 1 5.221-9.771c29.581-8.98 78.756-7.245 109.83 11.202a7.823 7.823 0 0 1 2.74 10.733c-2.2 3.722-7.02 4.949-10.73 2.739z"/>
+        </svg>
+        <span>Spotify</span>
+      </div>
+
+      <nav class="sidebar__nav">
+        <a href="#" class="nav-item active">
+          <i class="fas fa-home"></i>
+          <span>Home</span>
+        </a>
+        <a href="#" class="nav-item">
+          <i class="fas fa-search"></i>
+          <span>Search</span>
+        </a>
+        <a href="#" class="nav-item">
+          <i class="fas fa-book-open"></i>
+          <span>Your Library</span>
+        </a>
+      </nav>
+
+      <div class="sidebar__section">
+        <a href="#" class="nav-item">
+          <span class="icon-box"><i class="fas fa-plus"></i></span>
+          <span>Create Playlist</span>
+        </a>
+        <a href="#" class="nav-item">
+          <span class="icon-box liked"><i class="fas fa-heart"></i></span>
+          <span>Liked Songs</span>
+        </a>
+      </div>
+
+      <hr class="sidebar__divider" />
+
+      <div class="sidebar__playlists">
+        <p>NCS Playlist</p>
+        <p>Chill Vibes</p>
+        <p>Top Hits 2024</p>
+        <p>Workout Mix</p>
+        <p>Late Night Drive</p>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+      <!-- TOP BAR -->
+      <header class="topbar">
+        <div class="topbar__nav">
+          <button class="topbar__arrow" id="goBack"><i class="fas fa-chevron-left"></i></button>
+          <button class="topbar__arrow" id="goForward"><i class="fas fa-chevron-right"></i></button>
+        </div>
+        <div class="topbar__user">
+          <button class="topbar__upgrade">Upgrade</button>
+          <div class="topbar__avatar">
+            <i class="fas fa-user"></i>
+          </div>
+        </div>
+      </header>
+
+      <!-- HERO BANNER -->
+      <section class="hero">
+        <div class="hero__overlay"></div>
+        <div class="hero__content">
+          <span class="hero__label">PLAYLIST</span>
+          <h1 class="hero__title">Best of NCS</h1>
+          <p class="hero__sub">No Copyright Sounds · 10 songs · About 50 min</p>
+          <div class="hero__actions">
+            <button class="btn-play-hero" id="heroPlay">
+              <i class="fas fa-play"></i>
+            </button>
+            <button class="btn-heart"><i class="far fa-heart"></i></button>
+            <button class="btn-more"><i class="fas fa-ellipsis-h"></i></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SONG TABLE -->
+      <section class="tracklist">
+        <div class="tracklist__header">
+          <span class="col-num">#</span>
+          <span class="col-title">TITLE</span>
+          <span class="col-album">ALBUM</span>
+          <span class="col-date">DATE ADDED</span>
+          <span class="col-dur"><i class="far fa-clock"></i></span>
+        </div>
+        <hr class="tracklist__divider" />
+
+        <div id="tracklistBody">
+          <!-- Rows injected by JS -->
+        </div>
+      </section>
+
+      <!-- RECOMMENDED SECTION -->
+      <section class="recommended">
+        <h2>Recommended For You</h2>
+        <div class="cards" id="cardGrid">
+          <!-- Cards injected by JS -->
+        </div>
+      </section>
+
+    </main>
+
+    <!-- RIGHT PANEL (Now Playing) -->
+    <aside class="now-playing-panel" id="nowPlayingPanel">
+      <div class="np-header">
+        <span>Now Playing</span>
+        <button id="closePanel"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="np-cover">
+        <img id="npCover" src="covers/1.jpg" alt="cover" />
+      </div>
+      <div class="np-info">
+        <p class="np-title" id="npTitle">Warriyo - Mortals</p>
+        <p class="np-artist" id="npArtist">NCS Release</p>
+        <button class="np-heart"><i class="far fa-heart"></i></button>
+      </div>
+      <div class="np-lyrics">
+        <p>🎵 Enjoy the music...</p>
+      </div>
+    </aside>
+
+  </div><!-- /.app -->
+
+  <!-- ===== BOTTOM PLAYER ===== -->
+  <footer class="player">
+
+    <!-- LEFT: Song info -->
+    <div class="player__left">
+      <div class="player__cover">
+        <img id="playerCover" src="covers/1.jpg" alt="cover" />
+      </div>
+      <div class="player__meta">
+        <span class="player__song" id="masterSongName">Warriyo - Mortals [NCS Release]</span>
+        <span class="player__artist" id="masterArtist">NCS</span>
+      </div>
+      <div class="player__like">
+        <i class="far fa-heart" id="likeBtn"></i>
+      </div>
+    </div>
+
+    <!-- CENTER: Controls + Seekbar -->
+    <div class="player__center">
+      <div class="player__controls">
+        <button class="ctrl-btn" id="shuffleBtn" title="Shuffle"><i class="fas fa-random"></i></button>
+        <button class="ctrl-btn" id="previous" title="Previous"><i class="fas fa-step-backward"></i></button>
+        <button class="ctrl-btn play-btn" id="masterPlay" title="Play/Pause">
+          <i class="fas fa-play"></i>
+        </button>
+        <button class="ctrl-btn" id="next" title="Next"><i class="fas fa-step-forward"></i></button>
+        <button class="ctrl-btn" id="repeatBtn" title="Repeat"><i class="fas fa-redo"></i></button>
+      </div>
+      <div class="player__seekbar">
+        <span class="player__time" id="currentTime">0:00</span>
+        <div class="seekbar-track">
+          <div class="seekbar-fill" id="seekFill"></div>
+          <input type="range" id="myProgressBar" min="0" max="100" value="0" />
+        </div>
+        <span class="player__time" id="totalTime">0:00</span>
+      </div>
+    </div>
+
+    <!-- RIGHT: Volume + extras -->
+    <div class="player__right">
+      <button class="ctrl-btn" id="nowPlayingBtn" title="Now Playing"><i class="fas fa-music"></i></button>
+      <button class="ctrl-btn" title="Queue"><i class="fas fa-list"></i></button>
+      <div class="volume-control">
+        <button class="ctrl-btn" id="muteBtn" title="Mute"><i class="fas fa-volume-up"></i></button>
+        <div class="seekbar-track volume-track">
+          <div class="seekbar-fill" id="volFill" style="width:70%"></div>
+          <input type="range" id="volumeBar" min="0" max="100" value="70" />
+        </div>
+      </div>
+      <button class="ctrl-btn" title="Full screen"><i class="fas fa-expand-alt"></i></button>
+    </div>
+
+  </footer>
+
+  <!-- Playing GIF (hidden, used by JS) -->
+  <img src="playing.gif" id="gif" style="display:none" alt="" />
+
+  <script src="script.js"></script>
+</body>
+</html>
